@@ -2,9 +2,11 @@
 
 A design review skill for coding agents. Give it a screen, one task and something the user needs to keep.
 
-> Use $taptrace-ui to review the version picker. I want the old headline back, but the current description and button have to stay. Show where that could go wrong, fix it, then test undo.
+> Use $taptrace-ui to review my poster search. Help me find Kindred if I type Kinderd. Keep my query visible, stay inside the current collection and let me add the right poster in one click.
 
-A useful review follows the actual selection through preview, confirmation, save and undo. For this example, the action can say **Restore headline** when only that field is selected. The check after saving is whether the other two values really stayed the same.
+In the Taptrace demo, the first version returned an empty screen. The revision shows the closest poster when you swap two letters. The agent implements the change in your project. This skill supplies review guidance and a browser check, without a search service or paid component source.
+
+Try two more searches. A file outside the active collection should stay hidden. An unrelated query should still offer a way to start over.
 
 ## Install
 
