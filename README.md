@@ -1,12 +1,12 @@
 # Taptrace UI
 
-A design review skill for coding agents. Give it a screen, one task and something the user needs to keep.
+Give your coding agent a messy screen, one task and the interactions that need to survive the redesign.
 
-> Use $taptrace-ui to review my poster search. Help me find Kindred if I type Kinderd. Keep my query visible, stay inside the current collection and let me add the right poster in one click.
+> $taptrace-ui Clean up this dashboard. Make the biggest drop easy to find. Keep the filters and review queue.
 
-In the Taptrace demo, the first version returned an empty screen. The revision shows the closest poster when you swap two letters. The agent implements the change in your project. This skill supplies review guidance and a browser check, without a search service or paid component source.
+We tried it on Journey Explorer. In a sample invite flow, 29 of 94 people tapped Members when the expected first tap was Share. The old dashboard buried that detail below four panels. The new chart lets you pick a step, compare phone and desktop results, then flag the exact step and device for review. A missed first tap alone doesn't tell you whether someone gave up.
 
-Try two more searches. A file outside the active collection should stay hidden. An unrelated query should still offer a way to start over.
+The browser check flagged four potential nested panels at 390px before the change and none after. The more useful test was whether we could still switch devices, flag a step and undo the flag without losing our place.
 
 ## Install
 
@@ -22,7 +22,7 @@ Extract the `taptrace-ui` directory into `~/.codex/skills/` for Codex or `~/.cla
 
 ## Optional browser check
 
-The [inspection script](skills/taptrace-ui/scripts/inspect.js) runs in a rendered document and returns CSS selectors for possible decorative rails, clipped control labels and unnamed controls. It also checks for document overflow. It needs no API key or npm packages. It reads the current DOM without changing it or making network requests.
+The [inspection script](skills/taptrace-ui/scripts/inspect.js) runs in a rendered document and returns CSS selectors for potentially redundant panels, repeated controls, small targets, decorative rails, clipped control labels and unnamed controls. It also checks for document overflow. It needs no API key or npm packages. It reads the current DOM without changing it or making network requests.
 
 With an existing Playwright page, run the following from the repository root.
 

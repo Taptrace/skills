@@ -1,4 +1,4 @@
 interface:
   display_name: "Taptrace UI"
-  short_description: "Review a UI from the first tap through undo"
-  default_prompt: "Use $taptrace-ui to review this screen, fix the most confusing action and verify the outcome on mobile and desktop."
+  short_description: "Remove UI clutter and test the complete journey"
+  default_prompt: "Use $taptrace-ui to unslop this flow in source, preserve its behavior and verify the result on mobile and desktop."

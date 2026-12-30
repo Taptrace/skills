@@ -1,38 +1,36 @@
 ---
 name: taptrace-ui
-description: Review and refine working product interfaces from a user's first tap through the result. Use for UI polish, ambiguous actions, repetitive AI-generated layouts, and mobile or keyboard friction. Supports web and native reviews. Does not provide a component library or predict real user behaviour.
+description: Unslop a working app, dashboard or user journey. Implement a visual and interaction cleanup in source, preserve product logic, and prove the result with a before-and-after review. Use for generic AI-looking UI, competing cards, muddy hierarchy, and confusing multi-step flows.
 ---
 
 # Taptrace UI
 
-Start with a decision someone has to make on this screen. Work within the requested scope. For a review, return findings. When asked for a fix, implement and test the smallest coherent change.
+When asked to clean up or unslop a UI, edit the actual components. If asked only for feedback, stop at a ranked critique. Work within the requested surface. Keep existing product behaviour, data contracts, permissions and platform conventions.
 
-## 1. Name the task and the thing to protect
+## Find the moment that matters
 
-Write one sentence in the user's language. “Find the Kindred poster despite a typo, without leaving the current collection.” Identify the object, the change, and what must survive. If the task is unclear, say which task you assumed.
+State the question this screen should answer, the next action, and one thing the user must keep. Follow a task across at least one transition when available. Start with realistic content in the running product. Capture the initial screen, the decision and the result at the same widths you will use later. If given only a screenshot, distinguish visible issues from guesses about behaviour.
 
-Look at the first viewport before reading implementation details. Pick the first control you would try. Name a plausible wrong turn. Treat that as a hypothesis until observed in user tests. Record a before state with safe sample content when possible.
+For web, evaluate scripts/inspect.js as an expression in an already rendered browser page if available. It returns local evidence about layout and controls. Resolve the selectors visually. A nested surface may be a necessary dialog. A clipped illustration may be intentional. The helper does not edit code or observe users. For native, inspect real device or simulator views where available.
 
-## 2. Inspect the moment of doubt
+## Choose a design direction before editing
 
-Follow the action into its next state. For a selection, try none, one, several, then all. Read the primary action in isolation. Could a user tell what it will affect? Check the confirmation, result and recovery against the same selection. Look for an accurate preview paired with a vague button, a hidden consequence or a stale count.
+Find the strongest existing element worth keeping. Pick a visual anchor that belongs to the task. An analysis tool can use a continuous annotated chart. An inbox can use a readable message and a quiet queue. A creative tool can let the artwork fill the stage. Preserve one distinctive detail, such as a meaningful transition, the brand type or a useful selection marker. Avoid imposing the same palette or radius on every app.
 
-When a browser is available, optionally evaluate scripts/inspect.js in the page under review. It returns counts and selectors for review, makes no edits and sends nothing. Check each candidate visually. It only sees ordinary DOM elements in the current document. Inspect native screens separately.
+Write a short private implementation checklist in terms of visible results. For instance, “One comparison replaces four tiles. Selecting a step updates the chart and its explanation. The device filter survives undo.” Prioritize the highest-impact fix even if a dozen small smells are easier to count.
 
-## 3. Refine in this order
+## Change the source
 
-- **Outcome.** Use a verb and the actual object. Beside a poster, “Add to press kit” names the destination. Once added, show membership and offer undo. A blank selection should leave a safe, understandable next step. Preserve deliberate confirmation for consequential actions.
-- **Reading order.** Align comparable values on shared edges. On phones keep the field name, previous value and proposed value together. Make unchanged content legible. Never rely on colour alone for the meaning of a change.
-- **Visual editing.** Look for repeated explanations, a panel around every line, coloured leading stripes and shadows that imitate borders. Try a flat row, a quiet divider or a short state label. Keep controls, focus rings, handles, hierarchy guides and colours with a real job. Preserve the product's typography and character.
-- **Motion.** Let the thing being changed move. Keep the pointer target stationary during a press. If the user cancels or undoes, show exactly what came back. Check the same task with reduced motion and a keyboard. For touch, distinguish scrolling from dragging.
-- **Useful states.** Try long content, a failed operation, an empty result and a repeat tap where applicable. Keep work recoverable. An empty inbox, an unsuccessful search and missing permissions need different next actions.
+1. **Simplify structure.** Inventory the facts and controls that compete on first load. If a number appears in a tile, chart, badge and explanatory paragraph, decide which representation helps the task. Remove redundant markup. Keep context, denominators, units and accessible equivalents. Move useful secondary detail behind a labelled disclosure. Keep frequent actions in reach.
+2. **Give the page a spine.** Align headings, labels, fields and actions to a few shared edges. Establish hierarchy through type, spacing, column width and weight. Try removing a surface before styling it. Replace nested cards, gratuitous gradients, coloured leading stripes, repeated icon tiles and heavy shadows when they do no useful work. Retain focus rings, handles, diagrams and meaningful status cues. Compare the result in grayscale.
+3. **Make the next action legible.** Use verbs tied to consequences. Preserve the active object and scope. If someone acts on the phone slice of a chart, the saved review item should name the step and device. An empty queue needs a sensible next action. An unsuccessful search should preserve the query and scope. Never silently accept a guessed match.
+4. **Give motion a job.** Animate the thing that changed from its previous position. Keep text sharp, controls stationary under the pointer and feedback close to the action. Prefer scoped transitions over a page-wide entrance. Check interruption, cancellation and reduced motion. Leave unrelated components alone.
+5. **Design the narrow layout independently.** Preserve reading order before reducing text size. Collapse secondary tools ahead of essential information. Make actions work without hover. Keep a selected item and its effect close enough to understand together. Reuse shared primitives when a second screen has the same problem.
 
-## 4. Use this test for search and filtering
+## Check the whole journey
 
-Try an existing name, then swap two adjacent letters. If the second search dead-ends, consider one helpful near match. Keep the query intact, prefer direct results and label suggestions explicitly. Restrict results to the current scope before ranking. Never auto-select a guess. Check an unrelated query, an empty collection, two plausible matches, and a match outside the active folder. Preserve any previous selection and verify undo removes only the new item.
+Exercise the original task and one plausible wrong turn. Try long content, a repeated action, empty and error states where relevant. Check keyboard navigation, visible focus, touch, theme contrast and horizontal overflow. Compare mobile at 320 and 390 CSS pixels with desktop. For changes to native UI, report whether a native build ran.
 
-## 5. Prove the result
+Verify the underlying value and any state that had to survive. On a funnel, distinguish a missed first tap from an abandoned session. Keep sample data labelled. Compare matched before and after frames. If the cleaner interface hides a critical option or makes recovery harder, revise it. Never optimize solely for the scanner.
 
-Compare the same data at a narrow width and a wide width. Check text wrapping, obscured controls, visible focus, contrast and theme changes. For web, try 320 and 390 CSS pixels as well as desktop. For native, test on a device or simulator if available. State what you actually tested.
-
-Report the highest-impact issue first, the specific change, then observable evidence. Verify preserved values as well as changed ones. A new success toast alone proves neither. Never claim conversion gains from a visual review.
+Return the change, how to try it, evidence and any unverified states. A screenshot comparison does not establish a conversion lift. Do not publish, spend, or change live data as part of this skill.
