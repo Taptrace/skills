@@ -1,7 +1,7 @@
 // Evaluate as a browser expression, e.g. via Playwright page.evaluate(source).
 // Heuristics only. A pointer target or a diagram may legitimately have a rail.
 (() => {
-  const report = { nestedPanels: [], repeatedControls: [], smallTargets: [], roundedRails: [], clippedLabels: [], unnamedControls: [], horizontalOverflow: false };
+  const report = { nestedPanels: [], repeatedControls: [], smallTargets: [], roundedRails: [], clippedLabels: [], unnamedControls: [], repeatedNumbers: [], horizontalOverflow: false };
   const doc = document.documentElement;
   report.horizontalOverflow = doc.scrollWidth > doc.clientWidth + 1;
   const path = node => {
@@ -50,6 +50,19 @@
     if (!el.textContent.trim() && !['aria-label','aria-labelledby','title'].some(k => el.getAttribute(k)?.trim()) && !el.querySelector('img[alt]:not([alt=""])'))
       report.unnamedControls.push(path(el));
   }
+  // The same figure written in several places in the first view. Single digits, dates and table cells are left out.
+  const figures = new Map(), walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node; (node = walker.nextNode());) {
+    const el = node.parentElement;
+    if (!el || el.closest('script,style,td,th,time,option,[aria-hidden="true"]') || !el.getClientRects().length) continue;
+    const css = getComputedStyle(el), top = el.getBoundingClientRect().top + scrollY;
+    if (css.visibility !== 'visible' || css.opacity === '0' || top > innerHeight * 1.5) continue;
+    for (const [figure] of node.data.matchAll(/\d[\d,.]*\d%?|\d%/g)) {
+      if (!figures.has(figure)) figures.set(figure, new Set());
+      figures.get(figure).add(path(el));
+    }
+  }
+  report.repeatedNumbers = [...figures].filter(([, places]) => places.size > 1).map(([figure, places]) => ({ figure, places: [...places] }));
   report.repeatedControls = [...labels.values()].filter(group => group.length > 1);
   return report;
 })()

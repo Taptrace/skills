@@ -11,6 +11,8 @@ When asked to clean up or unslop a UI, edit the actual components. If asked only
 
 State the question this screen should answer, the next action, and one thing the user must keep. Follow a task across at least one transition when available. Start with realistic content in the running product. Capture the initial screen, the decision and the result at the same widths you will use later. If given only a screenshot, distinguish visible issues from guesses about behaviour.
 
+Then write the answer as one plain sentence with its number and its denominator, taken from the data on screen. "31 of 80 deliveries left the depot after noon." On a work queue it is what is waiting and for how long. On a form it is what the person is about to do. You will put this sentence on the page.
+
 For web, evaluate scripts/inspect.js as an expression in an already rendered browser page if available. It returns local evidence about layout and controls. Resolve the selectors visually. A nested surface may be a necessary dialog. A clipped illustration may be intentional. The helper does not edit code or observe users. For native, inspect real device or simulator views where available.
 
 ## Choose a design direction before editing
@@ -21,11 +23,25 @@ Write a short private implementation checklist in terms of visible results. For 
 
 ## Change the source
 
-1. **Simplify structure.** Inventory the facts and controls that compete on first load. If a number appears in a tile, chart, badge and explanatory paragraph, decide which representation helps the task. Remove redundant markup. Keep context, denominators, units and accessible equivalents. Move useful secondary detail behind a labelled disclosure. Keep frequent actions in reach.
-2. **Give the page a spine.** Align headings, labels, fields and actions to a few shared edges. Establish hierarchy through type, spacing, column width and weight. Try removing a surface before styling it. Replace nested cards, gratuitous gradients, coloured leading stripes, repeated icon tiles and heavy shadows when they do no useful work. Retain focus rings, handles, diagrams and meaningful status cues. Compare the result in grayscale.
-3. **Make the next action legible.** Use verbs tied to consequences. Preserve the active object and scope. If someone acts on the phone slice of a chart, the saved review item should name the step and device. An empty queue needs a sensible next action. An unsuccessful search should preserve the query and scope. Never silently accept a guessed match.
-4. **Give motion a job.** Animate the thing that changed from its previous position. Keep text sharp, controls stationary under the pointer and feedback close to the action. Prefer scoped transitions over a page-wide entrance. Check interruption, cancellation and reduced motion. Leave unrelated components alone.
-5. **Design the narrow layout independently.** Preserve reading order before reducing text size. Collapse secondary tools ahead of essential information. Make actions work without hover. Keep a selected item and its effect close enough to understand together. Reuse shared primitives when a second screen has the same problem.
+1. **Lead with the answer.** Make that sentence the first and largest text after the page or section name, above the chart that proves it. Build it from live state, so it changes with every filter and selection and still reads well at zero and at one. A total such as "71% on time" is context, so set it smaller. When no single finding exists, lead with the item that needs action.
+2. **Simplify structure.** Inventory the facts and controls that compete on first load. If a number appears in a tile, chart, badge and explanatory paragraph, decide which representation helps the task. Remove redundant markup. Keep context, denominators, units and accessible equivalents. Move useful secondary detail behind a labelled disclosure. Keep frequent actions in reach.
+3. **Say each number once.** List every number visible on first load and the fact it states. Keep a fact in the one place where it helps most. Give a chart one measure per mark. Percentages, counts and gaps for the same step do not all belong on first view. Show a difference in words, "12 points below the plan", before a row of minus signs.
+4. **Merge twin controls.** For each control, note the state it leaves behind. If two leave the same state from every starting point, keep one. Give the main action a filled button and let the others be quieter. An icon earns its place when it replaces a label or tells similar items apart.
+5. **Drop the default look.** Indigo or violet gradients, tinted icon tiles, emoji as headings, pills on every value and glass cards are what a generator reaches for. Keep a colour when a brand token, logo or neighbouring screen uses it on purpose. Otherwise use neutrals and one accent that marks the thing the answer is about.
+6. **Give the page a spine.** Align headings, labels, fields and actions to a few shared edges. Establish hierarchy through type, spacing, column width and weight. Try removing a surface before styling it. Replace nested cards, gratuitous gradients, coloured leading stripes, repeated icon tiles and heavy shadows when they do no useful work. Retain focus rings, handles, diagrams and meaningful status cues. Compare the result in grayscale.
+7. **Make the next action legible.** Use verbs tied to consequences. Preserve the active object and scope. If someone acts on the phone slice of a chart, the saved review item should name the step and device. An empty queue needs a sensible next action. An unsuccessful search should preserve the query and scope. Never silently accept a guessed match.
+8. **Give motion a job.** Animate the thing that changed from its previous position. Keep text sharp, controls stationary under the pointer and feedback close to the action. Prefer scoped transitions over a page-wide entrance. Check interruption, cancellation and reduced motion. Leave unrelated components alone.
+9. **Design the narrow layout independently.** Preserve reading order before reducing text size. Collapse secondary tools ahead of essential information. Make actions work without hover. Keep a selected item and its effect close enough to understand together. Reuse shared primitives when a second screen has the same problem.
+
+## Take a second look
+
+The first pass usually stops at tidier. Capture the finished screen and look at it as a stranger.
+
+- Shrink it to a quarter of its size. The first thing you can read should be the answer.
+- Run scripts/inspect.js again. Look at each entry in repeatedNumbers and either remove the repeat or name the reason it stays.
+- Compare it with the first screenshot. If the same sections sit in the same order with softer styling, you restyled it. Go back to the answer and rebuild around it.
+
+Fix what you find and capture again. One honest second pass is enough.
 
 ## Check the whole journey
 

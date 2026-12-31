@@ -22,7 +22,7 @@ Extract the `taptrace-ui` directory into `~/.codex/skills/` for Codex or `~/.cla
 
 ## Optional browser check
 
-The [inspection script](skills/taptrace-ui/scripts/inspect.js) runs in a rendered document and returns CSS selectors for potentially redundant panels, repeated controls, small targets, decorative rails, clipped control labels and unnamed controls. It also checks for document overflow. It needs no API key or npm packages. It reads the current DOM without changing it or making network requests.
+The [inspection script](skills/taptrace-ui/scripts/inspect.js) runs in a rendered document and returns CSS selectors for potentially redundant panels, repeated controls, small targets, decorative rails, clipped control labels, unnamed controls and figures repeated in the first view. It also checks for document overflow. It needs no API key or npm packages. It reads the current DOM without changing it or making network requests.
 
 With an existing Playwright page, run the following from the repository root.
 
