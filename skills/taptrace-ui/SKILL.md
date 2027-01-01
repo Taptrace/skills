@@ -11,7 +11,7 @@ When asked to clean up or unslop a UI, edit the actual components. If asked only
 
 State the question this screen should answer, the next action, and one thing the user must keep. Follow a task across at least one transition when available. Start with realistic content in the running product. Capture the initial screen, the decision and the result at the same widths you will use later. If given only a screenshot, distinguish visible issues from guesses about behaviour.
 
-Then write the answer as one plain sentence with its number and its denominator, taken from the data on screen. "31 of 80 deliveries left the depot after noon." On a work queue it is what is waiting and for how long. On a form it is what the person is about to do. You will put this sentence on the page.
+For a data question, write the answer as one plain sentence. Include the denominator when it affects interpretation. "31 of 80 deliveries left the depot after noon." On a work queue it is what is waiting and for how long. On a form it is what the person is about to do. Use this sentence to guide the layout. A well-labelled action or chart may already say enough.
 
 For web, evaluate scripts/inspect.js as an expression in an already rendered browser page if available. It returns local evidence about layout and controls. Resolve the selectors visually. A nested surface may be a necessary dialog. A clipped illustration may be intentional. The helper does not edit code or observe users. For native, inspect real device or simulator views where available.
 
@@ -23,7 +23,7 @@ Write a short private implementation checklist in terms of visible results. For 
 
 ## Change the source
 
-1. **Lead with the answer.** Make that sentence the first and largest text after the page or section name, above the chart that proves it. Build it from live state, so it changes with every filter and selection and still reads well at zero and at one. A total such as "71% on time" is context, so set it smaller. When no single finding exists, lead with the item that needs action.
+1. **Lead with the answer.** Give the finding visual priority. On a working surface, keep the selected object and its main action together. Build it from live state, so it changes with every filter and selection and still reads well at zero and at one. A total such as "71% on time" is context, so set it smaller. When no single finding exists, lead with the item that needs action.
 2. **Simplify structure.** Inventory the facts and controls that compete on first load. If a number appears in a tile, chart, badge and explanatory paragraph, decide which representation helps the task. Remove redundant markup. Keep context, denominators, units and accessible equivalents. Move useful secondary detail behind a labelled disclosure. Keep frequent actions in reach.
 3. **Say each number once.** List every number visible on first load and the fact it states. Keep a fact in the one place where it helps most. Give a chart one measure per mark. Percentages, counts and gaps for the same step do not all belong on first view. Show a difference in words, "12 points below the plan", before a row of minus signs.
 4. **Merge twin controls.** For each control, note the state it leaves behind. If two leave the same state from every starting point, keep one. Give the main action a filled button and let the others be quieter. An icon earns its place when it replaces a label or tells similar items apart.
@@ -33,13 +33,25 @@ Write a short private implementation checklist in terms of visible results. For 
 8. **Give motion a job.** Animate the thing that changed from its previous position. Keep text sharp, controls stationary under the pointer and feedback close to the action. Prefer scoped transitions over a page-wide entrance. Check interruption, cancellation and reduced motion. Leave unrelated components alone.
 9. **Design the narrow layout independently.** Preserve reading order before reducing text size. Collapse secondary tools ahead of essential information. Make actions work without hover. Keep a selected item and its effect close enough to understand together. Reuse shared primitives when a second screen has the same problem.
 
+## Put the component in a real project
+
+Choose the checks that could change the design. Keep the product’s own type, language and navigation. Mark design judgments as such.
+
+- **Remove the showroom.** Mount the downloadable file with just its declared dependencies and a second dataset. Can the user tell what changed without a caption, tour or surrounding control panel? A Vue download needs a Vue mount. A phone-sized web preview proves only web layout.
+- **Preserve the decision.** Try a keyboard selection, dismiss its menu and resume. Focus belongs near the trigger. On touch, repeat without hovering. When drag is essential, provide a precise alternative. A desktop action menu may become a sheet on a phone if it keeps the selection and a way back.
+- **Stress the reading order.** Try double-length names, browser zoom and larger system text on native. Let the action row wrap before shrinking labels. Inspect the keyboard, safe areas and the last reachable action. Validate right-to-left layouts when supported.
+- **Test the quiet version.** With motion reduced, the final state and feedback must still arrive. Replace blur with an opaque surface and check that layers remain distinguishable. Use a word or shape alongside any color that communicates a decision. Measure text on its actual background in both themes. Treat overlays, photos and gradients as requiring visual verification.
+- **Review in batches.** Group related surfaces, record which builds and widths ran, then inspect representative screens plus every flagged exception. Reproduce a failure before changing a shared primitive. Retest its smallest and busiest consumers. Distinguish a source scan from a working interaction.
+
+The browser helper flags possible text contrast issues only for simple opaque backgrounds. It also reports long-running motion under reduced motion. Verify each candidate in context. For native decisions consult [Apple’s design guidance](https://developer.apple.com/design/human-interface-guidelines/). Web contrast thresholds follow [WCAG contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+
 ## Take a second look
 
 The first pass usually stops at tidier. Capture the finished screen and look at it as a stranger.
 
 - Shrink it to a quarter of its size. The first thing you can read should be the answer.
 - Run scripts/inspect.js again. Look at each entry in repeatedNumbers and either remove the repeat or name the reason it stays.
-- Compare it with the first screenshot. If the same sections sit in the same order with softer styling, you restyled it. Go back to the answer and rebuild around it.
+- Compare it with the first screenshot. If the same task is still hard, revisit the structure. Keep familiar placement when it helps returning users.
 
 Fix what you find and capture again. One honest second pass is enough.
 

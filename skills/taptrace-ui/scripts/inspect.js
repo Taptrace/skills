@@ -1,7 +1,7 @@
 // Evaluate as a browser expression, e.g. via Playwright page.evaluate(source).
 // Heuristics only. A pointer target or a diagram may legitimately have a rail.
 (() => {
-  const report = { nestedPanels: [], repeatedControls: [], smallTargets: [], roundedRails: [], clippedLabels: [], unnamedControls: [], repeatedNumbers: [], horizontalOverflow: false };
+  const report = { contrastCandidates: [], motionCandidates: [], nestedPanels: [], repeatedControls: [], smallTargets: [], roundedRails: [], clippedLabels: [], unnamedControls: [], repeatedNumbers: [], horizontalOverflow: false };
   const doc = document.documentElement;
   report.horizontalOverflow = doc.scrollWidth > doc.clientWidth + 1;
   const path = node => {
@@ -13,11 +13,43 @@
     }
     return ['body', ...parts].join(' > ');
   };
+  const opaque = value => {
+    const m = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(value);
+    if (!m) return null;
+    const [r, g, b] = m.slice(1).map(v => {
+      const n = Number(v) / 255;
+      return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126*r + 0.7152*g + 0.0722*b;
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const panels = new Set(), labels = new Map();
   for (const el of document.body.querySelectorAll('*')) {
     if (!el.getClientRects().length) continue;
     const css = getComputedStyle(el);
     if (css.visibility !== 'visible' || css.opacity === '0') continue;
+    if (reduce && el.getAnimations?.().some(a => a.playState === "running" &&
+        a.effect?.getComputedTiming().activeDuration > 500))
+      report.motionCandidates.push(path(el));
+    if ([...el.childNodes].some(n => n.nodeType === 3 && n.data.trim())) {
+      let bg = null;
+      for (let ancestor = el; ancestor; ancestor = ancestor.parentElement) {
+        const c = getComputedStyle(ancestor);
+        if (c.opacity !== "1" || c.filter !== "none" || c.mixBlendMode !== "normal") { bg = null; break; }
+        if (bg !== null) continue;
+        if (c.backgroundImage !== "none") break;
+        if (c.backgroundColor === "rgba(0, 0, 0, 0)") continue;
+        bg = opaque(c.backgroundColor);
+        if (bg === null) break;
+      }
+      const fg = opaque(css.color);
+      if (bg !== null && fg !== null) {
+        const size = parseFloat(css.fontSize);
+        const minimum = size >= 24 || (size >= 56/3 && Number(css.fontWeight) >= 700) ? 3 : 4.5;
+        const ratio = (Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05);
+        if (ratio < minimum) report.contrastCandidates.push({selector:path(el), ratio:+ratio.toFixed(3), minimum});
+      }
+    }
     const leading = css.direction === 'rtl' ? 'Right' : 'Left';
     const rounded = ['Top','Bottom'].some(side => parseFloat(css['border'+side+leading+'Radius']) > 0);
     const edge = parseFloat(css.borderInlineStartWidth);
