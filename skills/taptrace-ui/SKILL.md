@@ -45,6 +45,15 @@ Choose the checks that could change the design. Keep the product’s own type, l
 
 The browser helper flags possible text contrast issues only for simple opaque backgrounds. It also reports long-running motion under reduced motion. Verify each candidate in context. For native decisions consult [Apple’s design guidance](https://developer.apple.com/design/human-interface-guidelines/). Web contrast thresholds follow [WCAG contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 
+## Try to interrupt the interaction
+
+For controls with motion, run this sequence on the real surface. Keep only the steps the interaction supports.
+
+1. Press and hold before committing. A pressed state should acknowledge the input immediately. A network action must distinguish receipt from success.
+2. Drag a short distance and reverse. Keep the grabbed point under the finger. Test scrolling past the control, leaving its bounds, cancelling and releasing near an edge. Provide a usable tap or keyboard route to the same outcome.
+3. Reopen a drawer during dismissal or change a filter while results are arriving. Continue from the visible position. Check that the last intent wins, focus returns to a sensible place and no stale timer or response undoes the choice.
+4. Repeat with motion off. For a held approval, the progress indicator can still communicate time. Cancellation should leave no pending approval. Check that one completed hold emits one event and one visible confirmation.
+
 ## Take a second look
 
 The first pass usually stops at tidier. Capture the finished screen and look at it as a stranger.
